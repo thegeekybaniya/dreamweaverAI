@@ -1,0 +1,136 @@
+@import '@unocss/reset/tailwind-compat.css';
+
+/* CSS Variables for Theme System */
+:root {
+  --chat-max-width: 60rem;
+  --chat-min-width: 24rem;
+  --workbench-width: 50%;
+  --workbench-inner-width: calc(var(--workbench-width) - 0.5rem);
+  --workbench-left: calc(100% - var(--workbench-width));
+  --header-height: 3.5rem;
+  
+  /* Light theme variables */
+  --dreamweaver-elements-bg-depth-1: #ffffff;
+  --dreamweaver-elements-bg-depth-2: #f8fafc;
+  --dreamweaver-elements-bg-depth-3: #f1f5f9;
+  --dreamweaver-elements-bg-depth-4: #e2e8f0;
+  
+  --dreamweaver-elements-textPrimary: #0f172a;
+  --dreamweaver-elements-textSecondary: #475569;
+  --dreamweaver-elements-textTertiary: #94a3b8;
+  
+  --dreamweaver-elements-borderColor: #e2e8f0;
+  --dreamweaver-elements-borderColorActive: #3b82f6;
+  
+  --dreamweaver-elements-button-primary-background: #3b82f6;
+  --dreamweaver-elements-button-primary-backgroundHover: #2563eb;
+  --dreamweaver-elements-button-primary-text: #ffffff;
+  
+  --dreamweaver-elements-button-secondary-background: #f1f5f9;
+  --dreamweaver-elements-button-secondary-backgroundHover: #e2e8f0;
+  --dreamweaver-elements-button-secondary-text: #475569;
+  
+  --dreamweaver-elements-workbench-background: #f8fafc;
+  --dreamweaver-elements-preview-background: #ffffff;
+}
+
+/* Dark theme variables */
+[data-theme="dark"] {
+  --dreamweaver-elements-bg-depth-1: #0f172a;
+  --dreamweaver-elements-bg-depth-2: #1e293b;
+  --dreamweaver-elements-bg-depth-3: #334155;
+  --dreamweaver-elements-bg-depth-4: #475569;
+  
+  --dreamweaver-elements-textPrimary: #f8fafc;
+  --dreamweaver-elements-textSecondary: #cbd5e1;
+  --dreamweaver-elements-textTertiary: #94a3b8;
+  
+  --dreamweaver-elements-borderColor: #334155;
+  --dreamweaver-elements-borderColorActive: #60a5fa;
+  
+  --dreamweaver-elements-button-primary-background: #3b82f6;
+  --dreamweaver-elements-button-primary-backgroundHover: #60a5fa;
+  --dreamweaver-elements-button-primary-text: #ffffff;
+  
+  --dreamweaver-elements-button-secondary-background: #334155;
+  --dreamweaver-elements-button-secondary-backgroundHover: #475569;
+  --dreamweaver-elements-button-secondary-text: #cbd5e1;
+  
+  --dreamweaver-elements-workbench-background: #1e293b;
+  --dreamweaver-elements-preview-background: #0f172a;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--dreamweaver-elements-bg-depth-1);
+  color: var(--dreamweaver-elements-textPrimary);
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+.modern-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-track {
+  background: var(--dreamweaver-elements-bg-depth-2);
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--dreamweaver-elements-borderColor);
+  border-radius: 4px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--dreamweaver-elements-textTertiary);
+}
+
+/* Animation utilities */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Z-index layers */
+.z-workbench {
+  z-index: 20;
+}
+
+.z-header {
+  z-index: 30;
+}
+
+.z-modal {
+  z-index: 50;
+}

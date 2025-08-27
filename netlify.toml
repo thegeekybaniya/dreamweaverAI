@@ -1,0 +1,43 @@
+[build]
+  base = "."
+  publish = "dist"
+  command = "npm run build"
+
+[functions]
+  directory = "netlify/functions"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
+  port = 8888
+  functions = "netlify/functions"
+
+# Redirect API calls to Netlify Functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Specific redirects for chat job endpoints with path parameters
+[[redirects]]
+  from = "/api/chat-job-status/*"
+  to = "/.netlify/functions/chat-job-status"
+  status = 200
+
+[[redirects]]
+  from = "/api/chat-job-result/*"
+  to = "/.netlify/functions/chat-job-result"
+  status = 200
+
+# SPA routing - redirect all routes to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables (set these in Netlify dashboard)
+# OPENROUTER_API_KEY = "your-openrouter-api-key"
+
+# Build settings for Node.js functions
+[build.environment]
+  NODE_VERSION = "18"
